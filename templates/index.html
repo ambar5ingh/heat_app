@@ -10,396 +10,389 @@
 </head>
 <body>
 
-<!-- ════════════════════════ HEADER ════════════════════════ -->
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-eyebrow">Indoor Occupational Heat Stress</div>
-    <h1 class="brand-title">Unit 1 — Live Sensor Dashboard</h1>
-    <div class="brand-sub">Surat · WRI India · Heat Index Analysis</div>
+<!-- ════════════════════════ SIDEBAR ════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sb-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="13" stroke="#e8681c" stroke-width="2"/>
+        <path d="M14 6v10M14 20v2" stroke="#e8681c" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="3" fill="#e8681c"/>
+      </svg>
+    </div>
+    <div class="sb-text">
+      <div class="sb-title">HeatWatch</div>
+      <div class="sb-sub">Unit 1 · Surat</div>
+    </div>
   </div>
-  <div class="topbar-meta">
-    <div class="meta-pill">
-      <span class="pill-dot live"></span>
-      <span id="lastUpdated">Loading…</span>
+
+  <nav class="sidebar-nav" role="navigation">
+    <button class="nav-item active" data-tab="overview">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/>
+        <rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span class="nav-label">Overview</span>
+    </button>
+    <button class="nav-item" data-tab="heatmap">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="2" y="2" width="16" height="16" rx="2"/>
+        <path d="M2 8h16M2 14h16M8 2v16M14 2v16"/>
+      </svg>
+      <span class="nav-label">Heat Map</span>
+    </button>
+    <button class="nav-item" data-tab="trends">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <polyline points="2,15 7,8 11,11 16,4 18,6"/>
+        <line x1="2" y1="18" x2="18" y2="18"/>
+      </svg>
+      <span class="nav-label">Trends</span>
+    </button>
+    <button class="nav-item" data-tab="hindex">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M10 2v9M7 13.5A4 4 0 1 0 10 7.3" stroke-linecap="round"/>
+        <circle cx="10" cy="15" r="3" fill="none"/>
+      </svg>
+      <span class="nav-label">Heat Index</span>
+    </button>
+    <button class="nav-item" data-tab="devices">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="6" cy="10" r="2.5"/><circle cx="14" cy="6" r="2.5"/><circle cx="14" cy="14" r="2.5"/>
+        <line x1="8.2" y1="9" x2="11.8" y2="7"/><line x1="8.2" y1="11" x2="11.8" y2="13"/>
+      </svg>
+      <span class="nav-label">Devices</span>
+    </button>
+    <button class="nav-item" data-tab="analysis">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M3 17l4-6 3 3 3-5 4-4"/>
+        <circle cx="17" cy="5" r="2"/>
+      </svg>
+      <span class="nav-label">Analysis</span>
+    </button>
+    <button class="nav-item" data-tab="heatflow">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="2" y="4" width="16" height="12" rx="2"/>
+        <circle cx="7" cy="10" r="2"/><circle cx="13" cy="10" r="2"/>
+      </svg>
+      <span class="nav-label">Floor Map</span>
+    </button>
+    <button class="nav-item" data-tab="about">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="10" cy="10" r="8"/>
+        <path d="M10 9v5M10 7v.5" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-label">About</span>
+    </button>
+  </nav>
+
+  <button class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar">
+    <svg id="toggleIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+      <polyline points="13,5 7,10 13,15"/>
+    </svg>
+  </button>
+</aside>
+
+<!-- ════════════════════════ PAGE RIGHT ════════════════════════ -->
+<div class="page-right" id="pageRight">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-eyebrow">Indoor Occupational Heat Stress</div>
+      <h1 class="brand-title">Unit 1 — Live Sensor Dashboard</h1>
+      <div class="brand-sub">Surat · WRI India · Heat Index Analysis</div>
     </div>
-    <div class="meta-pill subtle">
-      <span>Auto-refresh: <strong>2 min</strong></span>
-    </div>
-    <button id="manualRefresh" class="btn-refresh" title="Refresh now">⟳ Refresh</button>
-  </div>
-</header>
-
-<!-- ════════════════════════ TAB BAR ════════════════════════ -->
-<nav class="tabbar" role="tablist">
-  <button class="tab active" data-tab="overview">Overview</button>
-  <button class="tab" data-tab="heatmap">Heat Map</button>
-  <button class="tab" data-tab="trends">Trends</button>
-  <button class="tab" data-tab="hindex">Heat Index</button>
-  <button class="tab" data-tab="devices">Devices</button>
-  <button class="tab" data-tab="analysis">Analysis</button>
-  <button class="tab" data-tab="heatflow">Heat Flow Map</button>
-  <button class="tab" data-tab="thermal">Thermal Scroll</button>
-  <button class="tab" data-tab="about">About</button>
-</nav>
-
-<main class="content">
-
-  <!-- ════════════════════════ OVERVIEW ════════════════════════ -->
-  <section class="panel active" data-panel="overview">
-    <div class="kpi-grid">
-      <div class="kpi-card" id="kpiAvgTemp">
-        <div class="kpi-label">Avg. Temperature</div>
-        <div class="kpi-value">— °C</div>
-        <div class="kpi-sub">Active sensors</div>
+    <div class="topbar-right">
+      <!-- DATE RANGE PICKER -->
+      <div class="date-range-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="1" y="2" width="14" height="13" rx="2"/>
+          <line x1="1" y1="6" x2="15" y2="6"/>
+          <line x1="5" y1="1" x2="5" y2="4"/>
+          <line x1="11" y1="1" x2="11" y2="4"/>
+        </svg>
+        <input type="date" id="dateFrom" title="From date" />
+        <span class="date-sep">→</span>
+        <input type="date" id="dateTo" title="To date" />
+        <button id="applyDateRange" class="btn-date-apply">Apply</button>
+        <button id="clearDateRange" class="btn-date-clear" title="Clear dates">✕</button>
       </div>
-      <div class="kpi-card" id="kpiAvgHum">
-        <div class="kpi-label">Avg. Relative Humidity</div>
-        <div class="kpi-value">— %</div>
-        <div class="kpi-sub">Indoor RH</div>
-      </div>
-      <div class="kpi-card" id="kpiAvgHI">
-        <div class="kpi-label">Avg. Heat Index</div>
-        <div class="kpi-value">— °C</div>
-        <div class="kpi-sub">Apparent temperature</div>
-      </div>
-      <div class="kpi-card" id="kpiPeakHI">
-        <div class="kpi-label">Peak Heat Index</div>
-        <div class="kpi-value">— °C</div>
-        <div class="kpi-sub">—</div>
-      </div>
-    </div>
-
-    <div class="section-title">All Sensor Readings — Current</div>
-    <div class="card">
-      <div class="table-wrap">
-        <table class="readings-table" id="readingsTable">
-          <thead>
-            <tr>
-              <th>Device ID</th>
-              <th>Location</th>
-              <th>Zone</th>
-              <th>Temp (°C)</th>
-              <th>Humidity (%)</th>
-              <th>HI (°C)</th>
-              <th>Risk</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="section-title">Active Alerts</div>
-    <div id="alertsContainer" class="alerts-stack"></div>
-  </section>
-
-  <!-- ════════════════════════ HEAT MAP ════════════════════════ -->
-  <section class="panel" data-panel="heatmap">
-    <div class="section-title">Spatial Heat Index Distribution</div>
-    <div class="card chart-card"><div id="chartHeatBars"></div></div>
-
-    <div class="legend-row">
-      <span class="legend-chip"><i style="background:#ffff00;"></i>Caution</span>
-      <span class="legend-chip"><i style="background:#ffa500;"></i>Extreme Caution</span>
-      <span class="legend-chip"><i style="background:#ff6600;"></i>Danger</span>
-      <span class="legend-chip"><i style="background:#ff0000;"></i>Extreme Danger</span>
-    </div>
-
-    <div class="section-title">Temperature and Humidity — All Devices</div>
-    <div class="card chart-card"><div id="chartTempHum"></div></div>
-  </section>
-
-  <!-- ════════════════════════ TRENDS ════════════════════════ -->
-  <section class="panel" data-panel="trends">
-    <div class="control-row">
-      <label class="select-wrap">
-        <span>Select sensor</span>
-        <select id="trendDevice"></select>
-      </label>
-      <label class="select-wrap">
-        <span>Time window</span>
-        <select id="trendHours">
-          <option value="6">Last 6 hours</option>
-          <option value="24" selected>Last 24 hours</option>
-          <option value="48">Last 48 hours</option>
-          <option value="168">Last 7 days</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="card chart-card"><div id="chartTrend"></div></div>
-    <div class="kpi-grid kpi-grid-small" id="trendStats"></div>
-
-    <div class="section-title">Multi-Device Comparison — Heat Index Over Time</div>
-    <div class="card chart-card"><div id="chartMulti"></div></div>
-  </section>
-
-  <!-- ════════════════════════ HEAT INDEX REFERENCE ════════════════════════ -->
-  <section class="panel" data-panel="hindex">
-    <div class="section-title">NWS Heat Index Reference Chart</div>
-    <div class="card chart-card"><div id="chartHIRef"></div></div>
-
-    <div class="section-title">Risk Levels</div>
-    <div class="risk-grid">
-      <div class="risk-card v-safe"><span class="badge badge-safe">Normal</span><div class="risk-range">&lt; 27 °C</div><div class="risk-desc">No heat stress</div></div>
-      <div class="risk-card v-caution"><span class="badge badge-caution">Caution</span><div class="risk-range">27–32 °C</div><div class="risk-desc">Fatigue possible with prolonged exposure</div></div>
-      <div class="risk-card v-danger"><span class="badge badge-danger">Extreme Caution</span><div class="risk-range">33–39 °C</div><div class="risk-desc">Heat cramps / exhaustion possible</div></div>
-      <div class="risk-card v-extreme"><span class="badge badge-extreme">Danger</span><div class="risk-range">40–51 °C</div><div class="risk-desc">Heat cramps / exhaustion likely; stroke possible</div></div>
-      <div class="risk-card v-extreme"><span class="badge badge-extreme">Extreme Danger</span><div class="risk-range">52+ °C</div><div class="risk-desc">Heat stroke highly likely</div></div>
-    </div>
-
-    <div class="info-banner">
-      Heat Index is computed in degrees Fahrenheit per the NWS Rothfusz regression
-      (with low-RH and high-RH adjustments), then converted to degrees Celsius for display.
-    </div>
-  </section>
-
-  <!-- ════════════════════════ DEVICES ════════════════════════ -->
-  <section class="panel" data-panel="devices">
-    <div class="section-title">Sensor Network — Unit 1 (15 Airowl devices)</div>
-    <div class="device-grid" id="deviceGrid"></div>
-
-    <div class="section-title">Raw Data Export</div>
-    <div class="card export-card">
-      <label class="select-wrap">
-        <span>Device to export</span>
-        <select id="exportDevice"></select>
-      </label>
-      <button id="exportBtn" class="btn-primary">Download CSV</button>
-    </div>
-  </section>
-
-  <!-- ════════════════════════ ANALYSIS ════════════════════════ -->
-  <section class="panel" data-panel="analysis">
-    <div class="control-row">
-      <label class="select-wrap">
-        <span>Analysis period</span>
-        <select id="analysisPeriod">
-          <option value="all" selected>All available data</option>
-          <option value="april-may">April – May only</option>
-          <option value="30d">Last 30 days</option>
-          <option value="7d">Last 7 days</option>
-        </select>
-      </label>
-      <button id="runAnalysis" class="btn-primary">Run analysis</button>
-    </div>
-
-    <div id="analysisHeadline" class="headline-card"></div>
-
-    <div class="kpi-grid">
-      <div class="kpi-card" id="aStatReadings">
-        <div class="kpi-label">Total readings analysed</div>
-        <div class="kpi-value">—</div>
-        <div class="kpi-sub">Across all sensors</div>
-      </div>
-      <div class="kpi-card" id="aStatPeak">
-        <div class="kpi-label">Peak Heat Index</div>
-        <div class="kpi-value">— °C</div>
-        <div class="kpi-sub">—</div>
-      </div>
-      <div class="kpi-card" id="aStatExtPct">
-        <div class="kpi-label">Time in Extreme Danger</div>
-        <div class="kpi-value">— %</div>
-        <div class="kpi-sub">HI ≥ 52 °C</div>
-      </div>
-      <div class="kpi-card" id="aStatDangerPct">
-        <div class="kpi-label">Time in Danger</div>
-        <div class="kpi-value">— %</div>
-        <div class="kpi-sub">HI 40–51 °C</div>
+      <div class="topbar-meta">
+        <div class="meta-pill">
+          <span class="pill-dot live"></span>
+          <span id="lastUpdated">Loading…</span>
+        </div>
+        <button id="manualRefresh" class="btn-refresh" title="Refresh now">⟳ Refresh</button>
       </div>
     </div>
+  </header>
 
-    <div class="section-title">Top 3 Hot Zones (by peak HI)</div>
-    <div class="top3-grid" id="top3Grid"></div>
+  <main class="content">
 
-    <div class="section-title">Daily Peak Heat Index</div>
-    <div class="card chart-card"><div id="chartDailyPeaks"></div></div>
-
-    <div class="section-title">Per-Device Statistics</div>
-    <div class="card">
-      <div class="table-wrap">
-        <table class="readings-table" id="analysisTable">
-          <thead>
-            <tr>
-              <th>Device</th>
-              <th>Location</th>
-              <th>Peak HI (°C)</th>
-              <th>Avg HI (°C)</th>
-              <th>Hours in Ext. Danger</th>
-              <th>% Ext. Danger</th>
-              <th>Peak time</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="section-title">Worker-Impact Interpretation</div>
-    <div id="impactNarrative" class="narrative-card"></div>
-  </section>
-
-  <!-- ════════════════════════ HEAT FLOW MAP ════════════════════════ -->
-  <section class="panel" data-panel="heatflow">
-    <div class="control-row">
-      <label class="upload-btn">
-        <input type="file" id="floorplanUpload" accept="image/*" style="display:none" />
-        Upload floor plan / GIS map
-      </label>
-      <label class="select-wrap">
-        <span>Active floor</span>
-        <select id="floorSelect">
-          <option value="ground">Ground Floor</option>
-          <option value="first">First Floor</option>
-          <option value="second">Second Floor</option>
-        </select>
-      </label>
-      <button id="toggleEditPins" class="btn-secondary">Edit pin positions</button>
-      <button id="saveLayout" class="btn-primary">Save layout</button>
-      <span class="hint">Click on the map to add the selected device pin. Drag pins to reposition.</span>
-    </div>
-
-    <div class="control-row">
-      <label class="select-wrap" style="flex:1">
-        <span>Device to place</span>
-        <select id="pinDeviceSelect"></select>
-      </label>
-      <label class="checkbox-line">
-        <input type="checkbox" id="showHeatflowOverlay" checked /> Show heat-flow overlay
-      </label>
-    </div>
-
-    <div class="floorplan-wrap">
-      <div class="floorplan-stage" id="floorplanStage">
-        <img id="floorplanImg" src="" alt="Floor plan" />
-        <canvas id="heatflowCanvas"></canvas>
-        <div id="pinLayer" class="pin-layer"></div>
-        <div class="floorplan-placeholder" id="floorplanPlaceholder">
-          <div>📐 Upload a floor plan to begin</div>
-          <div class="sub">PNG / JPG · the heat-flow overlay will update live every 2 minutes</div>
+    <!-- ════════ OVERVIEW ════════ -->
+    <section class="panel active" data-panel="overview">
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpiAvgTemp">
+          <div class="kpi-label">Avg. Temperature</div>
+          <div class="kpi-value">— °C</div>
+          <div class="kpi-sub">Active sensors</div>
+        </div>
+        <div class="kpi-card" id="kpiAvgHum">
+          <div class="kpi-label">Avg. Relative Humidity</div>
+          <div class="kpi-value">— %</div>
+          <div class="kpi-sub">Indoor RH</div>
+        </div>
+        <div class="kpi-card" id="kpiAvgHI">
+          <div class="kpi-label">Avg. Heat Index</div>
+          <div class="kpi-value">— °C</div>
+          <div class="kpi-sub">Apparent temperature</div>
+        </div>
+        <div class="kpi-card" id="kpiPeakHI">
+          <div class="kpi-label">Peak Heat Index</div>
+          <div class="kpi-value">— °C</div>
+          <div class="kpi-sub">—</div>
         </div>
       </div>
-    </div>
 
-    <div class="legend-row">
-      <span class="legend-chip"><i style="background:#3b82f6;"></i>≤ 28 °C</span>
-      <span class="legend-chip"><i style="background:#fde047;"></i>28.1 – 32 °C</span>
-      <span class="legend-chip"><i style="background:#f97316;"></i>32.1 – 36 °C</span>
-      <span class="legend-chip"><i style="background:#dc2626;"></i>≥ 36.1 °C</span>
-    </div>
-  </section>
-
-  <!-- ════════════════════════ THERMAL SCROLL ════════════════════════ -->
-  <section class="panel" data-panel="thermal">
-    <div class="control-row">
-      <label class="select-wrap">
-        <span>Linked device</span>
-        <select id="thermalDevice"></select>
-      </label>
-      <label class="upload-btn">
-        <input type="file" id="thermalUpload" accept="image/*" style="display:none" />
-        Upload area photo
-      </label>
-      <button id="saveThermalLink" class="btn-primary">Save link</button>
-      <span class="hint">Drag the slider — or use the scroll wheel — to reveal the thermal view.</span>
-    </div>
-
-    <div class="thermal-stage" id="thermalStage">
-      <img id="thermalBase" src="" alt="Base photo" />
-      <div class="thermal-overlay" id="thermalOverlay">
-        <img id="thermalImg" src="" alt="Thermal view" />
-      </div>
-      <div class="thermal-divider" id="thermalDivider">
-        <div class="divider-handle">‹‖›</div>
-      </div>
-      <div class="thermal-readout" id="thermalReadout">
-        <div class="readout-row"><span>Sensor</span><strong id="trSensor">—</strong></div>
-        <div class="readout-row"><span>Temperature</span><strong id="trTemp">— °C</strong></div>
-        <div class="readout-row"><span>Humidity</span><strong id="trHum">— %</strong></div>
-        <div class="readout-row"><span>Heat Index</span><strong id="trHI">— °C</strong></div>
-        <div class="readout-row"><span>Risk</span><strong id="trRisk">—</strong></div>
-      </div>
-      <div class="thermal-placeholder" id="thermalPlaceholder">
-        <div>📷 Upload an area photo to begin</div>
-        <div class="sub">It will be converted into a live thermal view as you scroll left → right</div>
-      </div>
-    </div>
-
-    <input type="range" id="thermalRange" min="0" max="100" value="50" />
-    <div class="thermal-scale">
-      <span>Visible photo</span>
-      <span>Thermal reveal →</span>
-    </div>
-  </section>
-
-  <!-- ════════════════════════ ABOUT ════════════════════════ -->
-  <section class="panel" data-panel="about">
-    <div class="about-grid">
-      <div class="card about-card">
-        <h2>Assessing Indoor Occupational Heat Stress</h2>
-        <h3>A Case Study of Textile Processing MSMEs in Surat</h3>
-        <p class="muted"><em>WRI Working Paper — Draft in Progress</em></p>
-
-        <h4>Research Objectives</h4>
-        <ol>
-          <li>Assess indoor thermal environments across four representative textile processing MSME unit types in Surat.</li>
-          <li>Examine the influence of building design, layout, and operational processes on heat accumulation.</li>
-          <li>Understand worker perceptions and adaptive responses through qualitative assessments.</li>
-          <li>Develop evidence-based recommendations for improving indoor thermal conditions.</li>
-        </ol>
-
-        <h4>About This Dashboard</h4>
-        <p>This real-time dashboard displays environmental sensor data from <strong>Unit 1</strong>, one of four study units in the WRI occupational heat stress research. Fifteen Airowl sensors are deployed across the facility capturing spatial and temporal variation in indoor heat conditions.</p>
-        <p>Data is sourced from the <a href="https://opendata.oizom.com/" target="_blank" rel="noreferrer">Oizom OpenData API</a> and refreshed automatically every 2 minutes.</p>
-
-        <h4>Study Unit Typologies</h4>
-        <table class="readings-table">
-          <tbody>
-            <tr><td>High-ventilation, high-ceiling</td><td>Newly constructed, open space</td></tr>
-            <tr><td>Traditional ground-floor shed</td><td>Dense cluster</td></tr>
-            <tr><td>Multi-floor congested building</td><td>Old construction, restricted airflow</td></tr>
-            <tr><td>Retrofitted mixed structure</td><td>Old-new with restricted airflow</td></tr>
-          </tbody>
-        </table>
-
-        <h4>Authors</h4>
-        <p>Pooja Yadav, Mehul Patel, Abhijit Namboothiri, Ambar Singh — <em>WRI India</em></p>
+      <div class="section-title">All Sensor Readings — Current</div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="readings-table" id="readingsTable">
+            <thead>
+              <tr>
+                <th>Device ID</th><th>Location</th><th>Zone</th>
+                <th>Temp (°C)</th><th>Humidity (%)</th><th>HI (°C)</th><th>Risk</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
 
-      <aside class="card about-side">
-        <h3>Risk Reference</h3>
-        <table class="readings-table">
-          <thead><tr><th>Heat Index</th><th>Category</th></tr></thead>
-          <tbody>
-            <tr><td>&lt; 27 °C</td><td>Normal</td></tr>
-            <tr><td>27–32 °C</td><td>Caution</td></tr>
-            <tr><td>33–39 °C</td><td>Extreme Caution</td></tr>
-            <tr><td>40–51 °C</td><td>Danger</td></tr>
-            <tr><td>52+ °C</td><td>Extreme Danger</td></tr>
-          </tbody>
-        </table>
+      <div class="section-title">Active Alerts</div>
+      <div id="alertsContainer" class="alerts-stack"></div>
+    </section>
 
-        <h3>Key References</h3>
-        <ul class="ref-list">
-          <li>ILO (2019). <em>Working on a Warmer Planet</em></li>
-          <li>Foster et al. (2021). <em>Heat and human work capacity</em></li>
-          <li>Parmar et al. (2023). <em>Foundry heat stress</em></li>
-          <li>OSHWC 2020, Section 21</li>
-          <li>ISHRAE thermal comfort standards</li>
-        </ul>
+    <!-- ════════ HEAT MAP ════════ -->
+    <section class="panel" data-panel="heatmap">
+      <div class="section-title">Spatial Heat Index Distribution</div>
+      <div class="card chart-card"><div id="chartHeatBars"></div></div>
 
-        <h3>Contact</h3>
-        <p>WRI India — <a href="https://www.wri.org/india" target="_blank" rel="noreferrer">wri.org/india</a></p>
-        <p class="muted">Data: <a href="https://opendata.oizom.com" target="_blank" rel="noreferrer">opendata.oizom.com</a></p>
-      </aside>
-    </div>
+      <div class="section-title">Temperature and Humidity — All Devices</div>
+      <div class="card chart-card"><div id="chartTempHum"></div></div>
+    </section>
 
-    <div class="footer-note">
-      World Resources Institute · Dashboard for research purposes only · Data: Oizom OpenData API · Heat Index: NWS Rothfusz Regression
-    </div>
-  </section>
+    <!-- ════════ TRENDS ════════ -->
+    <section class="panel" data-panel="trends">
+      <div class="control-row">
+        <label class="select-wrap">
+          <span>Select sensor</span>
+          <select id="trendDevice"></select>
+        </label>
+        <label class="select-wrap">
+          <span>Time window</span>
+          <select id="trendHours">
+            <option value="6">Last 6 hours</option>
+            <option value="24" selected>Last 24 hours</option>
+            <option value="48">Last 48 hours</option>
+            <option value="168">Last 7 days</option>
+          </select>
+        </label>
+      </div>
+      <div class="card chart-card"><div id="chartTrendTemp"></div></div>
+      <div class="card chart-card" style="margin-top:12px"><div id="chartTrendHum"></div></div>
+      <div class="card chart-card" style="margin-top:12px"><div id="chartTrendHI"></div></div>
+      <div class="kpi-grid kpi-grid-small" id="trendStats"></div>
 
-</main>
+      <div class="section-title">Multi-Device Comparison — Heat Index Over Time</div>
+      <div class="card chart-card"><div id="chartMulti"></div></div>
+    </section>
+
+    <!-- ════════ HEAT INDEX REFERENCE ════════ -->
+    <section class="panel" data-panel="hindex">
+      <div class="section-title">NWS Heat Index Reference Chart</div>
+      <div class="card chart-card"><div id="chartHIRef"></div></div>
+
+      <div class="section-title">Risk Levels</div>
+      <div class="risk-grid">
+        <div class="risk-card v-safe"><span class="badge badge-safe">Normal</span><div class="risk-range">&lt; 27 °C</div><div class="risk-desc">No heat stress</div></div>
+        <div class="risk-card v-caution"><span class="badge badge-caution">Caution</span><div class="risk-range">27–32 °C</div><div class="risk-desc">Fatigue possible with prolonged exposure</div></div>
+        <div class="risk-card v-danger"><span class="badge badge-danger">Extreme Caution</span><div class="risk-range">33–39 °C</div><div class="risk-desc">Heat cramps / exhaustion possible</div></div>
+        <div class="risk-card v-extreme"><span class="badge badge-extreme">Danger</span><div class="risk-range">40–51 °C</div><div class="risk-desc">Heat cramps / exhaustion likely; stroke possible</div></div>
+        <div class="risk-card v-extreme"><span class="badge badge-extreme">Extreme Danger</span><div class="risk-range">52+ °C</div><div class="risk-desc">Heat stroke highly likely</div></div>
+      </div>
+      <div class="info-banner">
+        Heat Index is computed in degrees Fahrenheit per the NWS Rothfusz regression
+        (with low-RH and high-RH adjustments), then converted to degrees Celsius for display.
+      </div>
+    </section>
+
+    <!-- ════════ DEVICES ════════ -->
+    <section class="panel" data-panel="devices">
+      <div class="section-title">Sensor Network — Unit 1 (14 Airowl devices)</div>
+      <div class="device-grid" id="deviceGrid"></div>
+
+      <div class="section-title">Raw Data Export</div>
+      <div class="card export-card">
+        <label class="select-wrap">
+          <span>Device to export</span>
+          <select id="exportDevice"></select>
+        </label>
+        <button id="exportBtn" class="btn-primary">Download CSV</button>
+      </div>
+    </section>
+
+    <!-- ════════ ANALYSIS ════════ -->
+    <section class="panel" data-panel="analysis">
+      <div class="control-row">
+        <label class="select-wrap">
+          <span>Analysis period</span>
+          <select id="analysisPeriod">
+            <option value="all" selected>All available data</option>
+            <option value="april-may">April – May only</option>
+            <option value="30d">Last 30 days</option>
+            <option value="7d">Last 7 days</option>
+          </select>
+        </label>
+        <button id="runAnalysis" class="btn-primary">Run analysis</button>
+      </div>
+
+      <div id="analysisHeadline" class="headline-card"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" id="aStatReadings"><div class="kpi-label">Total readings analysed</div><div class="kpi-value">—</div><div class="kpi-sub">Across all sensors</div></div>
+        <div class="kpi-card" id="aStatPeak"><div class="kpi-label">Peak Heat Index</div><div class="kpi-value">— °C</div><div class="kpi-sub">—</div></div>
+        <div class="kpi-card" id="aStatExtPct"><div class="kpi-label">Time in Extreme Danger</div><div class="kpi-value">— %</div><div class="kpi-sub">HI ≥ 52 °C</div></div>
+        <div class="kpi-card" id="aStatDangerPct"><div class="kpi-label">Time in Danger</div><div class="kpi-value">— %</div><div class="kpi-sub">HI 40–51 °C</div></div>
+      </div>
+
+      <div class="section-title">Top 3 Hot Zones (by peak HI)</div>
+      <div class="top3-grid" id="top3Grid"></div>
+
+      <div class="section-title">Daily Peak Heat Index</div>
+      <div class="card chart-card"><div id="chartDailyPeaks"></div></div>
+
+      <div class="section-title">Per-Device Statistics</div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="readings-table" id="analysisTable">
+            <thead>
+              <tr>
+                <th>Device</th><th>Location</th><th>Peak HI (°C)</th><th>Avg HI (°C)</th>
+                <th>Hours Ext. Danger</th><th>% Ext. Danger</th><th>Peak time</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-title">Worker-Impact Interpretation</div>
+      <div id="impactNarrative" class="narrative-card"></div>
+    </section>
+
+    <!-- ════════ HEAT FLOW MAP ════════ -->
+    <section class="panel" data-panel="heatflow">
+      <div class="control-row">
+        <label class="select-wrap">
+          <span>Active floor</span>
+          <select id="floorSelect">
+            <option value="ground">Ground Floor</option>
+            <option value="first">First Floor</option>
+            <option value="second">Second Floor</option>
+          </select>
+        </label>
+        <label class="upload-btn">
+          <input type="file" id="floorplanUpload" accept="image/*" style="display:none" />
+          Upload custom floor plan
+        </label>
+        <button id="toggleEditPins" class="btn-secondary">Edit pin positions</button>
+        <button id="saveLayout" class="btn-primary">Save layout</button>
+        <label class="select-wrap" style="min-width:140px">
+          <span>Device to place</span>
+          <select id="pinDeviceSelect"></select>
+        </label>
+        <label class="checkbox-line">
+          <input type="checkbox" id="showHeatflowOverlay" checked /> Heat overlay
+        </label>
+        <label class="checkbox-line">
+          <input type="checkbox" id="showOfficeZones" checked /> Show A/C zones
+        </label>
+      </div>
+
+      <div class="floorplan-wrap">
+        <div class="floorplan-stage" id="floorplanStage">
+          <img id="floorplanImg" src="" alt="Floor plan" />
+          <canvas id="heatflowCanvas"></canvas>
+          <div id="pinLayer" class="pin-layer"></div>
+          <div class="floorplan-placeholder" id="floorplanPlaceholder">
+            <div>📐 Floor plan loading…</div>
+            <div class="sub">Place floor plan images in static/floorplans/ on the server</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-row" style="margin-top:10px; flex-wrap:wrap; gap:16px;">
+        <strong style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)">Heat Index:</strong>
+        <span class="legend-chip"><i style="background:#3b82f6;"></i>Normal (&lt;27°C)</span>
+        <span class="legend-chip"><i style="background:#fde047;"></i>Caution (27-33°C)</span>
+        <span class="legend-chip"><i style="background:#f97316;"></i>Ext. Caution (33-40°C)</span>
+        <span class="legend-chip"><i style="background:#dc2626;"></i>Danger (40-52°C)</span>
+        <span class="legend-chip"><i style="background:#7f1d1d;"></i>Ext. Danger (52+°C)</span>
+        <span class="legend-chip"><i style="background:#93c5fd;opacity:0.7"></i>A/C Office zone</span>
+        <span class="hint" style="margin-left:auto">Click map in edit mode to place a sensor pin · Drag to reposition</span>
+      </div>
+    </section>
+
+    <!-- ════════ ABOUT ════════ -->
+    <section class="panel" data-panel="about">
+      <div class="about-grid">
+        <div class="card about-card">
+          <h2>Assessing Indoor Occupational Heat Stress</h2>
+          <h3>A Case Study of Textile Processing MSMEs in Surat</h3>
+          <p class="muted"><em>WRI Working Paper — Draft in Progress</em></p>
+
+          <h4>Research Objectives</h4>
+          <ol>
+            <li>Assess indoor thermal environments across four representative textile processing MSME unit types in Surat.</li>
+            <li>Examine the influence of building design, layout, and operational processes on heat accumulation.</li>
+            <li>Understand worker perceptions and adaptive responses through qualitative assessments.</li>
+            <li>Develop evidence-based recommendations for improving indoor thermal conditions.</li>
+          </ol>
+
+          <h4>About This Dashboard</h4>
+          <p>This real-time dashboard displays environmental sensor data from <strong>Unit 1</strong>, one of four study units in the WRI occupational heat stress research. Fourteen Airowl sensors are deployed across the facility capturing spatial and temporal variation in indoor heat conditions.</p>
+          <p>Data is sourced from the <a href="https://opendata.oizom.com/" target="_blank" rel="noreferrer">Oizom OpenData API</a> and refreshed automatically every 2 minutes.</p>
+
+          <h4>Authors</h4>
+          <p>Pooja Yadav, Mehul Patel, Abhijit Namboothiri, Ambar Singh — <em>WRI India</em></p>
+        </div>
+
+        <aside class="card about-side">
+          <h3>Risk Reference</h3>
+          <table class="readings-table">
+            <thead><tr><th>Heat Index</th><th>Category</th></tr></thead>
+            <tbody>
+              <tr><td>&lt; 27 °C</td><td>Normal</td></tr>
+              <tr><td>27–32 °C</td><td>Caution</td></tr>
+              <tr><td>33–39 °C</td><td>Extreme Caution</td></tr>
+              <tr><td>40–51 °C</td><td>Danger</td></tr>
+              <tr><td>52+ °C</td><td>Extreme Danger</td></tr>
+            </tbody>
+          </table>
+          <h3>Contact</h3>
+          <p>WRI India — <a href="https://www.wri.org/india" target="_blank" rel="noreferrer">wri.org/india</a></p>
+          <p class="muted">Data: <a href="https://opendata.oizom.com" target="_blank" rel="noreferrer">opendata.oizom.com</a></p>
+        </aside>
+      </div>
+
+      <div class="footer-note">
+        World Resources Institute · Dashboard for research purposes only · Data: Oizom OpenData API · Heat Index: NWS Rothfusz Regression
+      </div>
+    </section>
+
+  </main>
+</div><!-- /page-right -->
 
 <script>
   window.HEATAPP_CONFIG = {

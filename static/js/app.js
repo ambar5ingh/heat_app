@@ -598,12 +598,12 @@ async function updateSmsPreview(){
     const devs=d.devices||[];
     const now=new Date().toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
     if(!devs.length){
-      el.textContent=`[HeatWatch Unit-1 Surat] ${now}:\nNo devices in Extreme Danger in last 24h. All clear.`;
+      el.textContent=`[Unit-1 Surat] ${now}:\nNo devices in Extreme Danger in last 24h. All clear.`;
       return;
     }
     let msg=`HEAT ALERT - Unit 1, Surat [${now}]\n${devs.length} sensor(s) hit EXTREME DANGER (HI≥52°C) in last 24h:\n`;
     devs.slice(0,8).forEach(dev=>msg+=`* ${dev.name} (${dev.short}): peak ${dev.peak_hi}°C at ${dev.peak_time}\n`);
-    msg+=`Ensure work-rest cycles & hydration. - WRI India HeatWatch`;
+    msg+=`Ensure work-rest cycles & hydration. - WRI India`;
     el.textContent=msg;
   }catch(e){el.textContent="Preview unavailable";}
 }

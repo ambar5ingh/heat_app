@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Heat Stress Monitor — Unit 1 Surat</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
-<script src="{{ url_for('static', filename='js/plotly.min.js') }}"
+<link rel="stylesheet" href="{{ url_for('static',filename='css/styles.css') }}"/>
+<script src="{{ url_for('static',filename='js/plotly.min.js') }}"
         onerror="document.write('<scr'+'ipt src=&quot;https://cdn.plot.ly/plotly-2.35.2.min.js&quot;></scr'+'ipt>')"></script>
 </head>
 <body>
 
-<!-- ════════════════════ SIDEBAR ════════════════════ -->
+<!-- ══ SIDEBAR ══ -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-brand">
     <div class="sb-logo">
@@ -20,14 +20,16 @@
         <circle cx="14" cy="14" r="3" fill="#e8681c"/>
       </svg>
     </div>
-    <div class="sb-text">
-      <div class="sb-title">IOHS</div>
-      <div class="sb-sub">Unit 1 · Surat</div>
-    </div>
+    <div class="sb-text"><div class="sb-title">IOHS</div><div class="sb-sub">Unit 1 · Surat</div></div>
   </div>
 
-  <nav class="sidebar-nav" role="navigation">
-    <button class="nav-item active" data-tab="overview">
+  <nav class="sidebar-nav">
+    <!-- Floor Map FIRST -->
+    <button class="nav-item active" data-tab="heatflow">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="16" height="12" rx="2"/><circle cx="6" cy="10" r="1.5" fill="currentColor"/><circle cx="11" cy="7" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/></svg>
+      <span class="nav-label">Floor Map</span>
+    </button>
+    <button class="nav-item" data-tab="overview">
       <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
       <span class="nav-label">Overview</span>
     </button>
@@ -40,7 +42,7 @@
       <span class="nav-label">Trends</span>
     </button>
     <button class="nav-item" data-tab="hindex">
-      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v9M7 13.5A4 4 0 1 0 10 7.3" stroke-linecap="round"/><circle cx="10" cy="15" r="3" fill="none"/></svg>
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v9M7 13.5A4 4 0 1 0 10 7.3" stroke-linecap="round"/><circle cx="10" cy="15" r="3"/></svg>
       <span class="nav-label">Heat Index</span>
     </button>
     <button class="nav-item" data-tab="devices">
@@ -51,9 +53,9 @@
       <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l4-6 3 3 3-5 4-4"/><circle cx="17" cy="5" r="2"/></svg>
       <span class="nav-label">Analysis</span>
     </button>
-    <button class="nav-item" data-tab="heatflow">
-      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="M5 10 q4-4 10 0" stroke-linecap="round" fill="none"/></svg>
-      <span class="nav-label">Floor Map</span>
+    <button class="nav-item" data-tab="smsalerts">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h16v10a2 2 0 01-2 2H4a2 2 0 01-2-2V4z"/><path d="M2 4l8 6 8-6"/></svg>
+      <span class="nav-label">SMS Alerts</span>
     </button>
     <button class="nav-item" data-tab="about">
       <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 7v.5" stroke-linecap="round"/></svg>
@@ -61,17 +63,16 @@
     </button>
   </nav>
 
-  <button class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar">
+  <button class="sidebar-toggle" id="sidebarToggle">
     <svg id="toggleIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
       <polyline points="13,5 7,10 13,15"/>
     </svg>
   </button>
 </aside>
 
-<!-- ════════════════════ PAGE RIGHT ════════════════════ -->
+<!-- ══ PAGE RIGHT ══ -->
 <div class="page-right" id="pageRight">
 
-  <!-- HEADER -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-eyebrow">Indoor Occupational Heat Stress</div>
@@ -81,157 +82,34 @@
     <div class="topbar-right">
       <div class="date-range-pill">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="14" height="13" rx="2"/><line x1="1" y1="6" x2="15" y2="6"/><line x1="5" y1="1" x2="5" y2="4"/><line x1="11" y1="1" x2="11" y2="4"/></svg>
-        <input type="date" id="dateFrom" title="From date" />
-        <span class="date-sep">→</span>
-        <input type="date" id="dateTo" title="To date" />
+        <input type="date" id="dateFrom"/><span class="date-sep">→</span>
+        <input type="date" id="dateTo"/>
         <button id="applyDateRange" class="btn-date-apply">Apply</button>
-        <button id="clearDateRange" class="btn-date-clear" title="Clear">✕</button>
+        <button id="clearDateRange" class="btn-date-clear">✕</button>
       </div>
       <div class="topbar-meta">
-        <div class="meta-pill">
-          <span class="pill-dot live"></span>
-          <span id="lastUpdated">Loading…</span>
-        </div>
-        <button id="manualRefresh" class="btn-refresh" title="Refresh now">⟳ Refresh</button>
+        <div class="meta-pill"><span class="pill-dot live"></span><span id="lastUpdated">Loading…</span></div>
+        <button id="manualRefresh" class="btn-refresh">⟳ Refresh</button>
       </div>
     </div>
   </header>
 
   <main class="content">
 
-    <!-- ════ OVERVIEW ════ -->
-    <section class="panel active" data-panel="overview">
-      <div class="kpi-grid">
-        <div class="kpi-card" id="kpiAvgTemp"><div class="kpi-label">Avg. Temperature</div><div class="kpi-value">— °C</div><div class="kpi-sub">Active sensors</div></div>
-        <div class="kpi-card" id="kpiAvgHum"><div class="kpi-label">Avg. Relative Humidity</div><div class="kpi-value">— %</div><div class="kpi-sub">Indoor RH</div></div>
-        <div class="kpi-card" id="kpiAvgHI"><div class="kpi-label">Avg. Heat Index</div><div class="kpi-value">— °C</div><div class="kpi-sub">Apparent temperature</div></div>
-        <div class="kpi-card" id="kpiPeakHI"><div class="kpi-label">Peak Heat Index</div><div class="kpi-value">— °C</div><div class="kpi-sub">—</div></div>
-      </div>
-      <div class="section-title">All Sensor Readings — Current</div>
-      <div class="card"><div class="table-wrap"><table class="readings-table" id="readingsTable"><thead><tr><th>Device ID</th><th>Location</th><th>Zone</th><th>Temp (°C)</th><th>Humidity (%)</th><th>HI (°C)</th><th>Risk</th></tr></thead><tbody></tbody></table></div></div>
-      <div class="section-title">Active Alerts</div>
-      <div id="alertsContainer" class="alerts-stack"></div>
-    </section>
-
-    <!-- ════ HEAT MAP ════ -->
-    <section class="panel" data-panel="heatmap">
-      <div class="section-title">Spatial Heat Index Distribution</div>
-      <div class="card chart-card"><div id="chartHeatBars" style="min-height:500px"></div></div>
-      <div class="section-title">Temperature and Humidity — All Devices</div>
-      <div class="card chart-card"><div id="chartTempHum" style="min-height:420px"></div></div>
-    </section>
-
-    <!-- ════ TRENDS ════ -->
-    <section class="panel" data-panel="trends">
-      <div class="control-row">
-        <label class="select-wrap"><span>Select sensor</span><select id="trendDevice"></select></label>
-        <label class="select-wrap"><span>Time window</span>
-          <select id="trendHours">
-            <option value="6">Last 6 hours</option>
-            <option value="24" selected>Last 24 hours</option>
-            <option value="48">Last 48 hours</option>
-            <option value="168">Last 7 days</option>
-          </select>
-        </label>
-      </div>
-      <div class="section-title">Temperature</div>
-      <div class="card chart-card"><div id="chartTrendTemp" style="min-height:200px"></div></div>
-      <div class="section-title" style="margin-top:16px">Relative Humidity</div>
-      <div class="card chart-card"><div id="chartTrendHum" style="min-height:200px"></div></div>
-      <div class="section-title" style="margin-top:16px">Heat Index — with risk thresholds</div>
-      <div class="card chart-card"><div id="chartTrendHI" style="min-height:260px"></div></div>
-      <div class="kpi-grid kpi-grid-small" id="trendStats" style="margin-top:14px"></div>
-      <div class="section-title">Multi-Device Comparison — Heat Index Over Time</div>
-      <div class="card chart-card"><div id="chartMulti" style="min-height:420px"></div></div>
-    </section>
-
-    <!-- ════ HEAT INDEX REF ════ -->
-    <section class="panel" data-panel="hindex">
-      <div class="section-title">NWS Heat Index Reference Chart</div>
-      <div class="card chart-card"><div id="chartHIRef" style="min-height:560px"></div></div>
-      <div class="section-title">Risk Levels</div>
-      <div class="risk-grid">
-        <div class="risk-card v-safe"><span class="badge badge-safe">Normal</span><div class="risk-range">&lt; 27 °C</div><div class="risk-desc">No heat stress</div></div>
-        <div class="risk-card v-caution"><span class="badge badge-caution">Caution</span><div class="risk-range">27–32 °C</div><div class="risk-desc">Fatigue possible</div></div>
-        <div class="risk-card v-danger"><span class="badge badge-danger">Extreme Caution</span><div class="risk-range">33–39 °C</div><div class="risk-desc">Heat cramps possible</div></div>
-        <div class="risk-card v-extreme"><span class="badge badge-extreme">Danger</span><div class="risk-range">40–51 °C</div><div class="risk-desc">Cramps / exhaustion likely; stroke possible</div></div>
-        <div class="risk-card v-extreme"><span class="badge badge-extreme">Extreme Danger</span><div class="risk-range">52+ °C</div><div class="risk-desc">Heat stroke highly likely</div></div>
-      </div>
-      <div class="info-banner">Heat Index is computed per the NWS Rothfusz regression, then converted to °C.</div>
-    </section>
-
-    <!-- ════ DEVICES ════ -->
-    <section class="panel" data-panel="devices">
-      <div class="section-title">Sensor Network — Unit 1 (14 Airowl devices)</div>
-      <div class="device-grid" id="deviceGrid"></div>
-      <div class="section-title">Raw Data Export</div>
-      <div class="card export-card">
-        <label class="select-wrap"><span>Device to export</span><select id="exportDevice"></select></label>
-        <button id="exportBtn" class="btn-primary">Download CSV</button>
-      </div>
-    </section>
-
-    <!-- ════ ANALYSIS ════ -->
-    <section class="panel" data-panel="analysis">
-      <div class="control-row">
-        <label class="select-wrap"><span>Analysis period</span>
-          <select id="analysisPeriod">
-            <option value="all" selected>All available data</option>
-            <option value="april-may">April – May only</option>
-            <option value="30d">Last 30 days</option>
-            <option value="7d">Last 7 days</option>
-          </select>
-        </label>
-        <button id="runAnalysis" class="btn-primary">Run analysis</button>
-      </div>
-      <div id="analysisHeadline" class="headline-card"></div>
-      <div class="kpi-grid">
-        <div class="kpi-card" id="aStatReadings"><div class="kpi-label">Total readings analysed</div><div class="kpi-value">—</div><div class="kpi-sub">Across all sensors</div></div>
-        <div class="kpi-card" id="aStatPeak"><div class="kpi-label">Peak Heat Index</div><div class="kpi-value">— °C</div><div class="kpi-sub">—</div></div>
-        <div class="kpi-card" id="aStatExtPct"><div class="kpi-label">Time in Extreme Danger</div><div class="kpi-value">— %</div><div class="kpi-sub">HI ≥ 52 °C</div></div>
-        <div class="kpi-card" id="aStatDangerPct"><div class="kpi-label">Time in Danger</div><div class="kpi-value">— %</div><div class="kpi-sub">HI 40–51 °C</div></div>
-      </div>
-      <div class="section-title">Top 3 Hot Zones</div>
-      <div class="top3-grid" id="top3Grid"></div>
-      <div class="section-title">Daily Peak Heat Index</div>
-      <div class="card chart-card"><div id="chartDailyPeaks" style="min-height:320px"></div></div>
-      <div class="section-title">Per-Device Statistics</div>
-      <div class="card"><div class="table-wrap"><table class="readings-table" id="analysisTable"><thead><tr><th>Device</th><th>Location</th><th>Peak HI</th><th>Avg HI</th><th>Hours Ext.Danger</th><th>%</th><th>Peak time</th></tr></thead><tbody></tbody></table></div></div>
-      <div class="section-title">Worker Impact</div>
-      <div id="impactNarrative" class="narrative-card"></div>
-    </section>
-
-    <!-- ════ HEAT FLOW MAP ════ -->
-    <section class="panel" data-panel="heatflow">
-
-      <!-- Wind status bar -->
+    <!-- ══ FLOOR MAP (first panel) ══ -->
+    <section class="panel active" data-panel="heatflow">
       <div class="wind-status-bar" id="windStatusBar">
-        <div class="wind-stat">
-          <span class="wind-stat-label">🌬 Wind</span>
-          <span class="wind-stat-val" id="wSpeed">— m/s</span>
-        </div>
-        <div class="wind-stat">
-          <span class="wind-stat-label">Direction</span>
-          <span class="wind-stat-val" id="wDir">—</span>
-        </div>
-        <div class="wind-stat">
-          <span class="wind-stat-label">Outdoor Temp</span>
-          <span class="wind-stat-val" id="wTemp">— °C</span>
-        </div>
-        <div class="wind-stat">
-          <span class="wind-stat-label">Outdoor RH</span>
-          <span class="wind-stat-val" id="wRH">— %</span>
-        </div>
-        <div class="wind-stat" style="margin-left:auto">
-          <span class="wind-stat-label">Source</span>
-          <span class="wind-stat-val" style="font-size:11px;color:var(--text-muted)" id="wSource">Open-Meteo · Surat</span>
-        </div>
-        <button id="refreshWind" class="btn-secondary" style="padding:5px 12px;font-size:11px">⟳ Wind</button>
+        <div class="wind-stat"><span class="wind-stat-label">🌬 Surat Wind</span><span class="wind-stat-val" id="wSpeed">— m/s</span></div>
+        <div class="wind-stat"><span class="wind-stat-label">Direction</span><span class="wind-stat-val" id="wDir">—</span></div>
+        <div class="wind-stat"><span class="wind-stat-label">Outdoor Temp</span><span class="wind-stat-val" id="wTemp">— °C</span></div>
+        <div class="wind-stat"><span class="wind-stat-label">Outdoor RH</span><span class="wind-stat-val" id="wRH">— %</span></div>
+        <div class="wind-stat"><span class="wind-stat-label">Outdoor HI</span><span class="wind-stat-val" id="wHI">— °C</span></div>
+        <div class="wind-stat" style="margin-left:auto"><span class="wind-stat-val" style="font-size:11px;color:rgba(255,255,255,0.45)" id="wSource">Open-Meteo · Surat</span></div>
+        <button id="refreshWind" class="btn-secondary" style="padding:5px 11px;font-size:11px">⟳</button>
       </div>
 
-      <!-- Controls -->
       <div class="control-row" style="margin-top:10px">
-        <label class="select-wrap" style="min-width:160px">
+        <label class="select-wrap" style="min-width:155px">
           <span>Active floor</span>
           <select id="floorSelect">
             <option value="ground">Ground Floor</option>
@@ -240,37 +118,20 @@
           </select>
         </label>
         <label class="upload-btn">
-          <input type="file" id="floorplanUpload" accept="image/*" style="display:none" />
-          Upload custom floor plan
+          <input type="file" id="floorplanUpload" accept="image/*" style="display:none"/>
+          Upload floor plan
         </label>
-        <button id="toggleEditPins" class="btn-secondary">Edit pins</button>
+        <button id="toggleEditPins" class="btn-secondary">Edit pin positions</button>
         <button id="saveLayout" class="btn-primary">Save layout</button>
-        <label class="select-wrap" style="min-width:160px">
-          <span>Device to place</span>
+        <label class="select-wrap" style="min-width:155px">
+          <span>Pin device</span>
           <select id="pinDeviceSelect"></select>
         </label>
+        <label class="checkbox-line"><input type="checkbox" id="showOfficeZones" checked/> A/C zones</label>
+        <label class="checkbox-line"><input type="checkbox" id="showDeadZones" checked/> Heat traps</label>
+        <label class="checkbox-line"><input type="checkbox" id="showWindRose" checked/> Wind rose</label>
       </div>
 
-      <!-- Animation controls -->
-      <div class="anim-controls">
-        <button id="animToggle" class="anim-btn anim-play">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><polygon points="3,1 13,7 3,13"/></svg>
-          Play heat flow
-        </button>
-        <label class="anim-slider-wrap">
-          <span>Speed</span>
-          <input type="range" id="animSpeed" min="0.5" max="3" step="0.5" value="1" style="width:80px" />
-          <span id="animSpeedLabel">1×</span>
-        </label>
-        <label class="checkbox-line"><input type="checkbox" id="showParticles" checked /> Particles</label>
-        <label class="checkbox-line"><input type="checkbox" id="showHeatBlobs" checked /> Heat blobs</label>
-        <label class="checkbox-line"><input type="checkbox" id="showGates" checked /> Gates</label>
-        <label class="checkbox-line"><input type="checkbox" id="showOfficeZones" checked /> A/C zones</label>
-        <label class="checkbox-line"><input type="checkbox" id="showDeadZones" checked /> Heat traps</label>
-        <button id="toggleEditPinsMap" class="btn-secondary" style="margin-left:auto;display:none">Edit pins</button>
-      </div>
-
-      <!-- Floor plan stage -->
       <div class="floorplan-wrap">
         <div class="floorplan-stage" id="floorplanStage">
           <img id="floorplanImg" src="" alt="Floor plan" style="display:none"/>
@@ -284,30 +145,233 @@
         </div>
       </div>
 
-      <!-- Legend -->
-      <div class="legend-row" style="margin-top:12px;flex-wrap:wrap;gap:14px;align-items:center">
+      <div class="legend-row" style="margin-top:10px">
         <strong style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)">Heat Index:</strong>
         <span class="legend-chip"><i style="background:#3b82f6"></i>Normal &lt;27°C</span>
-        <span class="legend-chip"><i style="background:#fbbf24"></i>Caution 27-33°C</span>
-        <span class="legend-chip"><i style="background:#f97316"></i>Ext. Caution 33-40°C</span>
-        <span class="legend-chip"><i style="background:#dc2626"></i>Danger 40-52°C</span>
+        <span class="legend-chip"><i style="background:#fbbf24"></i>Caution 27–33°C</span>
+        <span class="legend-chip"><i style="background:#f97316"></i>Ext. Caution 33–40°C</span>
+        <span class="legend-chip"><i style="background:#dc2626"></i>Danger 40–52°C</span>
         <span class="legend-chip"><i style="background:#7f1d1d"></i>Ext. Danger 52+°C</span>
-        <span class="legend-chip"><i style="background:rgba(147,197,253,0.55);border:1px dashed #3b82f6"></i>A/C zone</span>
-        <span class="legend-chip"><i style="background:rgba(127,29,29,0.18);border:1px dashed #dc2626"></i>Heat trap</span>
-        <span class="legend-chip" style="gap:4px">
-          <svg width="16" height="10" viewBox="0 0 16 10"><path d="M1 5 Q6 1 11 5" stroke="#22d3ee" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/><polygon points="11,2 15,5 11,8" fill="#22d3ee"/></svg>
-          Airflow / wind
-        </span>
+        <span class="legend-chip"><i style="background:rgba(147,197,253,0.5);border:1px dashed #3b82f6"></i>A/C zone</span>
+        <span class="legend-chip"><i style="background:rgba(127,29,29,0.2);border:1px dashed #dc2626"></i>Heat trap</span>
+        <span class="hint" style="margin-left:auto">Background tint = outdoor Surat heat index. Blobs = indoor sensor data.</span>
       </div>
     </section>
 
-    <!-- ════ ABOUT ════ -->
+    <!-- ══ OVERVIEW ══ -->
+    <section class="panel" data-panel="overview">
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpiAvgTemp"><div class="kpi-label">Avg. Temperature</div><div class="kpi-value">— °C</div><div class="kpi-sub">Active sensors</div></div>
+        <div class="kpi-card" id="kpiAvgHum"><div class="kpi-label">Avg. Relative Humidity</div><div class="kpi-value">— %</div><div class="kpi-sub">Indoor RH</div></div>
+        <div class="kpi-card" id="kpiAvgHI"><div class="kpi-label">Avg. Heat Index</div><div class="kpi-value">— °C</div><div class="kpi-sub">Apparent temperature</div></div>
+        <div class="kpi-card" id="kpiPeakHI"><div class="kpi-label">Peak Heat Index</div><div class="kpi-value">— °C</div><div class="kpi-sub">—</div></div>
+      </div>
+      <div class="section-title">All Sensor Readings</div>
+      <div class="card"><div class="table-wrap"><table class="readings-table" id="readingsTable"><thead><tr><th>Device</th><th>Location</th><th>Zone</th><th>Temp °C</th><th>RH %</th><th>HI °C</th><th>Risk</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="section-title">Active Alerts</div>
+      <div id="alertsContainer" class="alerts-stack"></div>
+    </section>
+
+    <!-- ══ HEAT MAP ══ -->
+    <section class="panel" data-panel="heatmap">
+      <div class="section-title">Spatial Heat Index Distribution</div>
+      <div class="card chart-card"><div id="chartHeatBars" style="min-height:500px"></div></div>
+      <div class="section-title">Temperature and Humidity — All Devices</div>
+      <div class="card chart-card"><div id="chartTempHum" style="min-height:420px"></div></div>
+    </section>
+
+    <!-- ══ TRENDS ══ -->
+    <section class="panel" data-panel="trends">
+      <div class="control-row">
+        <label class="select-wrap"><span>Sensor</span><select id="trendDevice"></select></label>
+        <label class="select-wrap"><span>Window</span>
+          <select id="trendHours">
+            <option value="6">Last 6 h</option><option value="24" selected>Last 24 h</option>
+            <option value="48">Last 48 h</option><option value="168">Last 7 days</option>
+          </select>
+        </label>
+      </div>
+      <div class="section-title">Temperature</div>
+      <div class="card chart-card"><div id="chartTrendTemp" style="min-height:200px"></div></div>
+      <div class="section-title" style="margin-top:14px">Relative Humidity</div>
+      <div class="card chart-card"><div id="chartTrendHum" style="min-height:200px"></div></div>
+      <div class="section-title" style="margin-top:14px">Heat Index — with risk thresholds</div>
+      <div class="card chart-card"><div id="chartTrendHI" style="min-height:260px"></div></div>
+      <div class="kpi-grid kpi-grid-small" id="trendStats" style="margin-top:14px"></div>
+      <div class="section-title">Multi-Device Heat Index Comparison</div>
+      <div class="card chart-card"><div id="chartMulti" style="min-height:420px"></div></div>
+    </section>
+
+    <!-- ══ HEAT INDEX REF ══ -->
+    <section class="panel" data-panel="hindex">
+      <div class="section-title">NWS Heat Index Reference Chart</div>
+      <div class="card chart-card"><div id="chartHIRef" style="min-height:560px"></div></div>
+      <div class="section-title">Risk Levels</div>
+      <div class="risk-grid">
+        <div class="risk-card v-safe"><span class="badge badge-safe">Normal</span><div class="risk-range">&lt; 27 °C</div><div class="risk-desc">No heat stress</div></div>
+        <div class="risk-card v-caution"><span class="badge badge-caution">Caution</span><div class="risk-range">27–32 °C</div><div class="risk-desc">Fatigue possible</div></div>
+        <div class="risk-card v-danger"><span class="badge badge-danger">Extreme Caution</span><div class="risk-range">33–39 °C</div><div class="risk-desc">Heat cramps possible</div></div>
+        <div class="risk-card v-extreme"><span class="badge badge-extreme">Danger</span><div class="risk-range">40–51 °C</div><div class="risk-desc">Cramps / exhaustion likely</div></div>
+        <div class="risk-card v-extreme"><span class="badge badge-extreme">Extreme Danger</span><div class="risk-range">52+ °C</div><div class="risk-desc">Heat stroke highly likely</div></div>
+      </div>
+    </section>
+
+    <!-- ══ DEVICES ══ -->
+    <section class="panel" data-panel="devices">
+      <div class="section-title">Sensor Network — 14 Airowl devices</div>
+      <div class="device-grid" id="deviceGrid"></div>
+      <div class="section-title">Data Export</div>
+      <div class="card export-card">
+        <label class="select-wrap"><span>Device</span><select id="exportDevice"></select></label>
+        <button id="exportBtn" class="btn-primary">Download CSV</button>
+      </div>
+    </section>
+
+    <!-- ══ ANALYSIS ══ -->
+    <section class="panel" data-panel="analysis">
+      <div class="control-row">
+        <label class="select-wrap"><span>Period</span>
+          <select id="analysisPeriod">
+            <option value="all" selected>All data</option><option value="april-may">April–May</option>
+            <option value="30d">Last 30 days</option><option value="7d">Last 7 days</option>
+          </select>
+        </label>
+        <button id="runAnalysis" class="btn-primary">Run</button>
+      </div>
+      <div id="analysisHeadline" class="headline-card"></div>
+      <div class="kpi-grid">
+        <div class="kpi-card" id="aStatReadings"><div class="kpi-label">Total readings</div><div class="kpi-value">—</div></div>
+        <div class="kpi-card" id="aStatPeak"><div class="kpi-label">Peak Heat Index</div><div class="kpi-value">— °C</div></div>
+        <div class="kpi-card" id="aStatExtPct"><div class="kpi-label">Time Extreme Danger</div><div class="kpi-value">— %</div></div>
+        <div class="kpi-card" id="aStatDangerPct"><div class="kpi-label">Time Danger</div><div class="kpi-value">— %</div></div>
+      </div>
+      <div class="section-title">Top 3 Hot Zones</div>
+      <div class="top3-grid" id="top3Grid"></div>
+      <div class="section-title">Daily Peak Heat Index</div>
+      <div class="card chart-card"><div id="chartDailyPeaks" style="min-height:300px"></div></div>
+      <div class="section-title">Per-Device Statistics</div>
+      <div class="card"><div class="table-wrap"><table class="readings-table" id="analysisTable"><thead><tr><th>Device</th><th>Location</th><th>Peak HI</th><th>Avg HI</th><th>Ext.Danger h</th><th>%</th><th>Peak time</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="section-title">Worker Impact</div>
+      <div id="impactNarrative" class="narrative-card"></div>
+    </section>
+
+    <!-- ══ SMS ALERTS ══ -->
+    <section class="panel" data-panel="smsalerts">
+      <div class="sms-layout">
+
+        <!-- Config card -->
+        <div class="card sms-config-card">
+          <div class="sms-card-title">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h16v10a2 2 0 01-2 2H4a2 2 0 01-2-2V4z"/><path d="M2 4l8 6 8-6"/></svg>
+            SMS Alert Configuration
+          </div>
+
+          <div class="sms-field-group">
+            <label class="sms-label">SMS Provider</label>
+            <select id="smsProvider" class="sms-select">
+              <option value="fast2sms">Fast2SMS (India — free tier available)</option>
+              <option value="twilio">Twilio (international)</option>
+            </select>
+          </div>
+
+          <div id="fast2smsFields">
+            <div class="sms-field-group">
+              <label class="sms-label">Fast2SMS API Key <a href="https://www.fast2sms.com/dashboard/dev-api" target="_blank" style="font-size:10px;margin-left:6px">Get key ↗</a></label>
+              <input type="password" id="smsApiKey" class="sms-input" placeholder="Paste your Fast2SMS API key here"/>
+            </div>
+          </div>
+
+          <div id="twilioFields" style="display:none">
+            <div class="sms-field-group">
+              <label class="sms-label">Twilio Account SID</label>
+              <input type="text" id="twilioSid" class="sms-input" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"/>
+            </div>
+            <div class="sms-field-group">
+              <label class="sms-label">Twilio Auth Token</label>
+              <input type="password" id="twilioToken" class="sms-input" placeholder="Auth token"/>
+            </div>
+            <div class="sms-field-group">
+              <label class="sms-label">Twilio From Number</label>
+              <input type="text" id="twilioFrom" class="sms-input" placeholder="+1415xxxxxxx"/>
+            </div>
+          </div>
+
+          <div class="sms-field-group">
+            <label class="sms-label">Phone Numbers to alert <span style="color:var(--text-light)">(one per line, include country code e.g. +919876543210)</span></label>
+            <textarea id="smsPhones" class="sms-textarea" rows="4" placeholder="+919876543210&#10;+919876543211"></textarea>
+          </div>
+
+          <div class="sms-field-group">
+            <label class="sms-label">Daily alert time (IST — 24 h format)</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="number" id="smsHour" class="sms-input sms-time" min="0" max="23" value="14" placeholder="14"/>
+              <span style="font-size:14px;font-weight:700;color:var(--text-muted)">:</span>
+              <input type="number" id="smsMinute" class="sms-input sms-time" min="0" max="59" value="0" placeholder="00"/>
+              <span style="font-size:12px;color:var(--text-muted)">IST (default 14:00 = 2 PM)</span>
+            </div>
+          </div>
+
+          <div class="sms-field-group">
+            <label class="sms-toggle-row">
+              <span class="sms-label" style="margin-bottom:0">Enable daily alerts</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="smsEnabled"/>
+                <span class="toggle-slider"></span>
+              </label>
+            </label>
+          </div>
+
+          <div class="sms-btn-row">
+            <button id="saveSmsConfig" class="btn-primary">Save configuration</button>
+            <button id="sendTestSms" class="btn-secondary">Send test SMS now</button>
+            <button id="sendAlertNow" class="btn-secondary" style="background:#dc2626;color:white;border-color:#dc2626">Send alert now</button>
+          </div>
+          <div id="smsStatusMsg" class="sms-status-msg" style="display:none"></div>
+        </div>
+
+        <!-- Right column -->
+        <div class="sms-right-col">
+
+          <!-- Current extreme danger -->
+          <div class="card sms-danger-card">
+            <div class="sms-card-title">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="#dc2626" stroke-width="2"><path d="M10 3L2 17h16L10 3z"/><path d="M10 9v4M10 15v.5" stroke-linecap="round"/></svg>
+              Devices in Extreme Danger — Last 24 hours
+            </div>
+            <div id="extremeDangerList" class="extreme-danger-list">
+              <div class="sms-loading">Loading…</div>
+            </div>
+          </div>
+
+          <!-- Alert preview -->
+          <div class="card sms-preview-card">
+            <div class="sms-card-title">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 8h6M7 12h4" stroke-linecap="round"/></svg>
+              Message preview
+            </div>
+            <pre id="smsPreview" class="sms-preview-text">Loading preview…</pre>
+          </div>
+
+          <!-- Send log -->
+          <div class="card sms-log-card">
+            <div class="sms-card-title">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12v12H4z"/><path d="M4 8h12M8 4v12" stroke-dasharray="2 2"/></svg>
+              Alert send history
+            </div>
+            <div id="alertLog" class="alert-log-list"><div class="sms-loading">Loading…</div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT ══ -->
     <section class="panel" data-panel="about">
       <div class="about-grid">
         <div class="card about-card">
           <h2>Assessing Indoor Occupational Heat Stress</h2>
           <h3>A Case Study of Textile Processing MSMEs in Surat</h3>
-          <p class="muted"><em>WRI Working Paper — Draft in Progress</em></p>
+          <p class="muted"><em>WRI India Working Paper — Draft in Progress</em></p>
           <h4>Research Objectives</h4>
           <ol>
             <li>Assess indoor thermal environments across four representative textile processing MSME unit types in Surat.</li>
@@ -316,32 +380,27 @@
             <li>Develop evidence-based recommendations for improving indoor thermal conditions.</li>
           </ol>
           <h4>About This Dashboard</h4>
-          <p>This real-time dashboard displays sensor data from <strong>Unit 1</strong>, one of four study units in the WRI occupational heat stress research. Fourteen Airowl sensors are deployed across the facility. The Heat Flow Map uses live wind data from <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> to simulate indoor airflow.</p>
+          <p>Real-time dashboard for Unit 1. 14 Airowl sensors deployed across the facility. Wind data from <a href="https://open-meteo.com" target="_blank">Open-Meteo</a>. SMS alerts via <a href="https://www.fast2sms.com" target="_blank">Fast2SMS</a> or Twilio.</p>
           <h4>Authors</h4>
           <p>Pooja Yadav, Mehul Patel, Abhijit Namboothiri, Ambar Singh — <em>WRI India</em></p>
         </div>
         <aside class="card about-side">
           <h3>Risk Reference</h3>
-          <table class="readings-table"><thead><tr><th>Heat Index</th><th>Category</th></tr></thead>
-          <tbody><tr><td>&lt; 27 °C</td><td>Normal</td></tr><tr><td>27–32 °C</td><td>Caution</td></tr><tr><td>33–39 °C</td><td>Extreme Caution</td></tr><tr><td>40–51 °C</td><td>Danger</td></tr><tr><td>52+ °C</td><td>Extreme Danger</td></tr></tbody></table>
+          <table class="readings-table"><thead><tr><th>HI (°C)</th><th>Category</th></tr></thead>
+          <tbody><tr><td>&lt;27</td><td>Normal</td></tr><tr><td>27–32</td><td>Caution</td></tr><tr><td>33–39</td><td>Extreme Caution</td></tr><tr><td>40–51</td><td>Danger</td></tr><tr><td>52+</td><td>Extreme Danger</td></tr></tbody></table>
           <h3>Data Sources</h3>
-          <p>Sensors: <a href="https://opendata.oizom.com" target="_blank">Oizom OpenData API</a></p>
-          <p>Wind: <a href="https://open-meteo.com" target="_blank">Open-Meteo (free, no key required)</a></p>
-          <h3>Contact</h3>
-          <p>WRI India — <a href="https://www.wri.org/india" target="_blank">wri.org/india</a></p>
+          <p><a href="https://opendata.oizom.com" target="_blank">Oizom OpenData API</a></p>
+          <p><a href="https://open-meteo.com" target="_blank">Open-Meteo (wind, outdoor)</a></p>
         </aside>
       </div>
-      <div class="footer-note">WRI India · Dashboard for research purposes only · Heat Index: NWS Rothfusz Regression · Wind: Open-Meteo API</div>
+      <div class="footer-note">WRI India · Dashboard for research purposes only · NWS Rothfusz Heat Index Regression</div>
     </section>
 
   </main>
 </div>
 
 <script>
-  window.HEATAPP_CONFIG = {
-    refreshSeconds: {{ refresh_seconds }},
-    devices: {{ devices | tojson }},
-  };
+  window.HEATAPP_CONFIG = { refreshSeconds: {{ refresh_seconds }}, devices: {{ devices | tojson }} };
 </script>
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>

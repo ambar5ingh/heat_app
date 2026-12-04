@@ -88,9 +88,9 @@ const PREDEFINED_PINS={
 };
 
 const FLOOR_MAPS={
-  ground:"/static/floorplans/Ground_Floor.jpg",
-  first:"/static/floorplans/First_Floor.jpg",
-  second:"/static/floorplans/Second_Floor.jpg",
+  ground:"static/floorplans/Ground_Floor.jpg",
+  first:"static/floorplans/First_Floor.jpg",
+  second:"static/floorplans/Second_Floor.jpg",
 };
 
 const OFFICE_ZONES={
@@ -711,6 +711,7 @@ window.addEventListener("resize",()=>{
 async function bootstrap(){
   await loadLayoutConfig();
   await fetchLatest();
+  if(document.querySelector(".panel.active")?.dataset.panel==="heatflow")await initHeatflow();
   await fetchWind();
   setInterval(fetchWind,600_000);
   setInterval(fetchLatest,REFRESH_MS);

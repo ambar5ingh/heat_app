@@ -402,6 +402,7 @@
 <script>
   window.HEATAPP_CONFIG = { refreshSeconds: {{ refresh_seconds }}, devices: {{ devices | tojson }} };
 </script>
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% if static_build %}<script src="{{ url_for('static', filename='js/static-api.js') }}"></script>
+{% endif %}<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

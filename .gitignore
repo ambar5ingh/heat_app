@@ -6,3 +6,4 @@ __pycache__/
 device_config.json
 static/uploads/*
 !static/uploads/.gitkeep
+_site/

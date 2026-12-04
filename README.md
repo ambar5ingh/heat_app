@@ -99,6 +99,27 @@ If the API is unreachable or the key is absent, the app falls back to a
 realistic synthetic dataset so the dashboard remains fully functional for
 demos.
 
+## Deploy to GitHub Pages (static version)
+
+GitHub Pages only serves static files, so it can't run `app.py`. The workflow
+`.github/workflows/pages.yml` builds a static copy on every push to `main`:
+
+- `scripts/build_static.py` renders `templates/index.html` once and copies
+  `static/` into `_site/`.
+- `static/js/static-api.js` (loaded only in that build) answers the
+  dashboard's `/api/*` calls in the browser with the same heat-index maths as
+  `app.py`. It tries the Oizom OpenData API first and falls back to the
+  synthetic dataset if the API is unreachable or blocks browser requests.
+- Floor-plan pin layouts and uploaded floor plans are saved in the viewer's
+  browser (localStorage), not on a server.
+- SMS alerts need the Flask server, so they are disabled on Pages.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
+Actions**. The site is then served at `https://<user>.github.io/heat_app/`.
+
+Build locally with `python scripts/build_static.py` and open `_site/index.html`
+through any static server.
+
 ## Project layout
 
 ```
